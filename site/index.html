@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitPay — AI payment copilot on Stellar</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0b1020; color: #e8ecf8; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 40px; margin: 0 0 8px; }
+  .sub { color: #9fb0d8; font-size: 18px; margin-bottom: 32px; }
+  .card { background: #141b33; border: 1px solid #26325c; border-radius: 14px; padding: 20px 22px; margin: 16px 0; }
+  .intent { font-size: 20px; background: #0e1430; border-left: 4px solid #6ea8ff; padding: 12px 16px; border-radius: 8px; }
+  code, .mono { font-family: ui-monospace, monospace; }
+  pre { background: #0e1430; padding: 14px; border-radius: 8px; overflow-x: auto; }
+  a { color: #8fc1ff; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 8px 6px; border-bottom: 1px solid #26325c; text-align: left; }
+  .ok { color: #7be3a8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OrbitPay</h1>
+  <p class="sub">Type what you mean. OrbitPay builds the plan, moves the money on Stellar, and shows you exactly what the public ledger reveals.</p>
+
+  <div class="card">
+    <div class="intent">"pay Alice 25 ORBIT for the logo design, escrow until she confirms delivery"</div>
+    <pre>Payment plan:
+  - pay Alice: 25 ORBIT
+  - memo: the logo design
+  - escrow: release when payee confirms delivery (2-of-2 multisig)</pre>
+    <p>The escrow is a Stellar account with master-key weight 0 and two signers at threshold 2 — neither side can move the funds alone. Release needs both signatures.</p>
+  </div>
+
+  <div class="card">
+    <h2>Verified on Stellar testnet</h2>
+    <table>
+      <tr><th>Step</th><th>Transaction</th></tr>
+      <tr><td>Mint 1,000 ORBIT</td><td><a href="https://stellar.expert/explorer/testnet/tx/ba6eafd18dc8353f3e29640a3417a6c4c8c94af40221b2396aedf448c414c1d6">ba6eafd1…</a></td></tr>
+      <tr><td>Escrow → 2-of-2 multisig</td><td><a href="https://stellar.expert/explorer/testnet/tx/3b29830e8a3f2ffedd3ec1f7eb9db38251a0e2d2916bee74e0e50c0bf20e6b54">3b29830e…</a></td></tr>
+      <tr><td>Escrow deposit 25 ORBIT</td><td><a href="https://stellar.expert/explorer/testnet/tx/9d95d9585949a460f9c7bc145fb19ca042b1b9e3dbbff2967ab5f18c3dcaf1a2">9d95d958…</a></td></tr>
+      <tr><td>Release (both signatures)</td><td><a href="https://stellar.expert/explorer/testnet/tx/77f59a4b15a2b76bb09b2e892558bd22b09cdaf583409083086147024312570d">77f59a4b…</a></td></tr>
+      <tr><td>Split → Bob</td><td><a href="https://stellar.expert/explorer/testnet/tx/d409981f0b07017705ebc166571616ba296edd58d9953d024a9c18a806ba6a27">d409981f…</a></td></tr>
+      <tr><td>Split → Carol</td><td><a href="https://stellar.expert/explorer/testnet/tx/0235d963ce3ca32ecdf321d41a3c048e0f10ae996b0d3d436275e2715defdb00">0235d963…</a></td></tr>
+    </table>
+    <p class="ok">Alice's balance: 0 ORBIT before release → 25.0000000 after.</p>
+  </div>
+
+  <div class="card">
+    <h2>Observer view — what the ledger shows</h2>
+    <pre>{
+  "type": "payment",
+  "amount": "25.0000000",
+  "asset_code": "ORBIT",
+  "from": "GDPUQT…YSLQTP",
+  "to": "GDGBRH…XU2IR"
+}</pre>
+    <p>Not on the ledger: your intent text, the delivery confirmation, any identity beyond public keys. OrbitPay shows this exposure <em>before</em> you sign — honest privacy, no pretending.</p>
+  </div>
+
+  <div class="card">
+    <h2>Run it</h2>
+    <pre>python3 -m venv .venv
+.venv/bin/pip install stellar-sdk pytest
+.venv/bin/python -m pytest tests/ -q
+.venv/bin/python demo.py</pre>
+  </div>
+</main>
+</body>
+</html>
