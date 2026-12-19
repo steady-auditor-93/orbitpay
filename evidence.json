@@ -1,0 +1,113 @@
+{
+  "network": "stellar-testnet",
+  "steps": [
+    {
+      "step": "accounts",
+      "data": {
+        "issuer": "GATA22HGMQS4PLSI3M5RNKHYTDNAKD625KFYPHOYEUZEXF2UQ7L2LHJE",
+        "funder": "GAC3GQRNPZQIISRJNZMAVJ3VD6YUUKWKDJBV3N56YD47XMP3CLJRJGZG",
+        "alice": "GDGBRHSWWFOWHGSLETADEXUR36FA2R62WCY5GODJYQGJX76HMFEXU2IR",
+        "bob": "GCHPGRW7IFZS7P3OINW4VADVCFMZ3RB5PKVFQ5FVYLJYKICH3UQKFOJF",
+        "carol": "GB3G4KDPYWNQDVGM2WKJH3QXLUWUPM65OEVKTR3AZY2SG4O7GR4D4JUN",
+        "explorer": "https://stellar.expert/explorer/testnet/account/GAC3GQRNPZQIISRJNZMAVJ3VD6YUUKWKDJBV3N56YD47XMP3CLJRJGZG"
+      }
+    },
+    {
+      "step": "mint 1000 ORBIT to funder",
+      "data": {
+        "hash": "bce6e37cb95c738ed7e983d7a9e8ac0fb68bbdf16224adee901cdc5122f7e835",
+        "ledger": 6338059,
+        "url": "https://stellar.expert/explorer/testnet/tx/bce6e37cb95c738ed7e983d7a9e8ac0fb68bbdf16224adee901cdc5122f7e835"
+      }
+    },
+    {
+      "step": "parsed plan",
+      "data": {
+        "payee": "Alice",
+        "amount": "25",
+        "asset": "ORBIT",
+        "memo": "the logo design",
+        "escrow": true,
+        "escrow_condition": "release when payee confirms delivery (2-of-2 multisig)",
+        "splits": [],
+        "needs_confirmation": [],
+        "raw": "pay Alice 25 ORBIT for the logo design, escrow until she confirms delivery"
+      }
+    },
+    {
+      "step": "escrow opened (2-of-2 multisig)",
+      "data": {
+        "escrow_account": "GDPUQTLB4NEF3BZB63P6SSKU7BFZKSOEHLGJCUIT67XMDQTP6XYSLQTP",
+        "escrow_secret_note": "master key weight is 0; secret is useless after setup and is discarded",
+        "create_tx": {
+          "hash": "361a6e5d6687d9e4ba3277b04eb6e9f0eac172e77a3edd31f499228115f78a7f",
+          "ledger": 6338060,
+          "url": "https://stellar.expert/explorer/testnet/tx/361a6e5d6687d9e4ba3277b04eb6e9f0eac172e77a3edd31f499228115f78a7f"
+        },
+        "trust_tx": {
+          "hash": "c8c9a85ee3e1341f58b318e85374f38220c6f8c5f035d04b301abcd483d56228",
+          "ledger": 6338061,
+          "url": "https://stellar.expert/explorer/testnet/tx/c8c9a85ee3e1341f58b318e85374f38220c6f8c5f035d04b301abcd483d56228"
+        },
+        "config_tx": {
+          "hash": "3b29830e8a3f2ffedd3ec1f7eb9db38251a0e2d2916bee74e0e50c0bf20e6b54",
+          "ledger": 6338062,
+          "url": "https://stellar.expert/explorer/testnet/tx/3b29830e8a3f2ffedd3ec1f7eb9db38251a0e2d2916bee74e0e50c0bf20e6b54"
+        },
+        "deposit_tx": {
+          "hash": "9d95d9585949a460f9c7bc145fb19ca042b1b9e3dbbff2967ab5f18c3dcaf1a2",
+          "ledger": 6338063,
+          "url": "https://stellar.expert/explorer/testnet/tx/9d95d9585949a460f9c7bc145fb19ca042b1b9e3dbbff2967ab5f18c3dcaf1a2"
+        }
+      }
+    },
+    {
+      "step": "escrow released",
+      "data": {
+        "hash": "77f59a4b15a2b76bb09b2e892558bd22b09cdaf583409083086147024312570d",
+        "ledger": 6338064,
+        "url": "https://stellar.expert/explorer/testnet/tx/77f59a4b15a2b76bb09b2e892558bd22b09cdaf583409083086147024312570d"
+      }
+    },
+    {
+      "step": "split payments",
+      "data": {
+        "txs": [
+          {
+            "hash": "d409981f0b07017705ebc166571616ba296edd58d9953d024a9c18a806ba6a27",
+            "ledger": 6338065,
+            "url": "https://stellar.expert/explorer/testnet/tx/d409981f0b07017705ebc166571616ba296edd58d9953d024a9c18a806ba6a27"
+          },
+          {
+            "hash": "0235d963ce3ca32ecdf321d41a3c048e0f10ae996b0d3d436275e2715defdb00",
+            "ledger": 6338066,
+            "url": "https://stellar.expert/explorer/testnet/tx/0235d963ce3ca32ecdf321d41a3c048e0f10ae996b0d3d436275e2715defdb00"
+          }
+        ]
+      }
+    },
+    {
+      "step": "observer view of release tx",
+      "data": {
+        "tx_hash": "77f59a4b15a2b76bb09b2e892558bd22b09cdaf583409083086147024312570d",
+        "ledger": 6338064,
+        "memo": "orbitpay release",
+        "operations_visible_to_everyone": [
+          {
+            "type": "payment",
+            "source": "GDPUQTLB4NEF3BZB63P6SSKU7BFZKSOEHLGJCUIT67XMDQTP6XYSLQTP",
+            "amount": "25.0000000",
+            "asset_code": "ORBIT",
+            "from": "GDPUQTLB4NEF3BZB63P6SSKU7BFZKSOEHLGJCUIT67XMDQTP6XYSLQTP",
+            "to": "GDGBRHSWWFOWHGSLETADEXUR36FA2R62WCY5GODJYQGJX76HMFEXU2IR"
+          }
+        ],
+        "not_on_ledger": [
+          "the natural-language intent text",
+          "the off-chain delivery confirmation",
+          "any identity beyond public keys"
+        ]
+      }
+    }
+  ]
+}
